@@ -39,8 +39,8 @@ ip=$(curl -s --max-time 10 https://api.ipify.org)
 ipv6=$(curl -s --max-time 10 https://api6.ipify.org)
 printf "Public ip address:\nipv4: %s \n ipv6: %s\n" "$ip" "$ipv6"
 
-torip=$(torify curl -s --max-time 10 https://api.ipify.org)
-toripv6=$(torify curl -s --max-time 10 https://api6.ipify.org)
+torip=$(torsocks curl -s --max-time 10 https://api.ipify.org)
+toripv6=$(torsocks curl -s --max-time 10 https://api6.ipify.org)
 printf "Anonymized ip address:\nipv4: %s \n ipv6: %s" "$torip" "$toripv6"
 
 
