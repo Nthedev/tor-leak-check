@@ -1,4 +1,6 @@
 #!/usr/bin/bash
+set -euo pipefail
+
 if [[ $EUID -ne 0 ]]; then
     echo "Please run again as root: sudo $0" >&2
     exit 1
