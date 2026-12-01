@@ -1,4 +1,8 @@
 #!/usr/bin/bash
+if [[ $EUID -ne 0 ]]; then
+    echo "Please run again as root: sudo $0" >&2
+    exit 1
+fi
 
 ## Add Safe Configuration option in new .conf file
 ls /etc/tor/torrc.d 2> /dev/null || sudo mkdir -p /etc/tor/torrc.d
