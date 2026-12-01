@@ -8,7 +8,7 @@ fi
 ls /etc/tor/torrc.d 2> /dev/null || sudo mkdir -p /etc/tor/torrc.d
 sudo touch /etc/tor/torrc.d/no-leaks.conf
 if ! sudo grep -q "SafeSocks 1" /etc/tor/torrc.d/no-leaks.conf; then
-    echo "SafeSocks 1" | sudo tee -a /etc/tor/torrc.d/no-leaks.conf > /dev/null
+    echo "SafeSocks 1" | sudo tee -a /etc/tor/torrc.d/no-leaks.conf 2> /dev/null
 fi
 if ! sudo grep -q "no-leaks.conf" /etc/tor/torrc; then
     echo "%include /etc/tor/torrc.d/no-leaks.conf" | sudo tee -a /etc/tor/torrc > /dev/null
