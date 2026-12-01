@@ -2,26 +2,26 @@
 set -euo pipefail
 
 if [[ $EUID -ne 0 ]]; then
-    echo "Please run again as root: sudo $0" >&2
+    echo "Please run again as root:  $0" >&2
     exit 1
 fi
 
 ## Add Safe Configuration option in new .conf file
-ls /etc/tor/torrc.d >/dev/null || sudo mkdir -p /etc/tor/torrc.d
-sudo touch /etc/tor/torrc.d/no-leaks.conf
-if ! sudo grep -q "SafeSocks 1" /etc/tor/torrc.d/no-leaks.conf; then
-    echo "SafeSocks 1" | sudo tee -a /etc/tor/torrc.d/no-leaks.conf >/dev/null
+ls /etc/tor/torrc.d >/dev/null ||  mkdir -p /etc/tor/torrc.d
+touch /etc/tor/torrc.d/no-leaks.conf
+if !  grep -q "SafeSocks 1" /etc/tor/torrc.d/no-leaks.conf; then
+    echo "SafeSocks 1" |  tee -a /etc/tor/torrc.d/no-leaks.conf >/dev/null
 fi
-if ! sudo grep -q "no-leaks.conf" /etc/tor/torrc; then
-    echo "%include /etc/tor/torrc.d/no-leaks.conf" | sudo tee -a /etc/tor/torrc > /dev/null
+if !  grep -q "no-leaks.conf" /etc/tor/torrc; then
+    echo "%include /etc/tor/torrc.d/no-leaks.conf" |  tee -a /etc/tor/torrc > /dev/null
 fi
 echo "Added Tor safe configuration option"
 
 ## Start tor
 if ! systemctl is-active --quiet tor; then
     echo "Starting Tor (requires privileges)"
-    sudo systemctl start tor || { echo "Failed to start Tor"; exit 1; }
-else sudo systemctl reload-or-restart tor
+    systemctl start tor || { echo "Failed to start Tor"; exit 1; }
+else  systemctl reload-or-restart tor
 fi
 sleep 1
 
