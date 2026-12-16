@@ -3,13 +3,12 @@
 
 # Overview
 
-A lightweight Bash script designed to help you check for and prevent leaking your IP address while using Tor with SOCKS. It also automatically configures Tor for safer SOCKS proxy usage and launches a browser-based leak test.
+A lightweight Bash script designed to help you check for and prevent leaking your IP address while using Tor with SOCKS. It also automatically configures Tor for safer SOCKS proxy usage.
 
 ## What it does
 
 - **Automatic Tor Hardening**: Configures your Tor daemon with `SafeSocks 1` to prevent unsafe SOCKS connections that might leak DNS or IP data.
 - **IP Leak Detection**: Compares your system's actual public IPv4 and IPv6 addresses against the addresses routed through the Tor proxy to detect IP leaks.
-- **Browser-Based Testing**: Automatically launches [ipleak.net](https://ipleak.net) via `torify` to check for more complex leaks like WebRTC, DNS, and Torrent leaks.
 
 ## Dependencies
 
@@ -49,10 +48,10 @@ sudo pacman -S tor torsocks curl xdg-utils
 
 ## Usage
 
-After running the script You will be prompted for your `sudo` password, as the script needs elevated privileges to modify Tor's configuration files (`/etc/tor/torrc`) and manage the `systemd` service.
+The script must be run as root, as the script needs elevated privileges to modify Tor's configuration files (`/etc/tor/torrc`) and manage the `systemd` service.
 
 ```bash
-./tor-leak-check.sh
+sudo ./tor-leak-check.sh
 ```
 
 ### What to expect:
@@ -60,19 +59,7 @@ After running the script You will be prompted for your `sudo` password, as the s
 2. It will fetch your real IPv4 and IPv6 addresses and print them to the console.
 3. It will fetch your anonymized (Tor-routed) IPv4 and IPv6 addresses and compare them.
 4. If your real IPs match your Tor IPs, it will alert you of a **Leak detected!**
-5. Finally, it will attempt to open `https://ipleak.net` in your default browser via `torify`. Follow the on-screen instructions to also test your Tor Browser.
 
-## Manual Browser Testing (Recommended)
-
-While this script configures the daemon and terminal routing, browser-level leaks (like WebRTC) must be tested manually:
-
-1. Open your standard browser through `torify`:
-   ```bash
-   torify brave # or firefox, chrome, etc.
-   ```
-2. Visit [https://ipleak.net](https://ipleak.net) and verify that no real IPs or DNS servers are exposed.
-3. Open the official **Tor Browser**, visit [https://ipleak.net](https://ipleak.net), and ensure it remains fully anonymous.
-4. *(Optional)* If `ipleak.net` shows your real IP in a standard browser, don't panic. Check your browser's proxy settings and ensure the SOCKS5 Proxy is strictly pointing to `127.0.0.1:9050`.
 
 ## Uninstall / Revert Changes
 
@@ -87,6 +74,7 @@ sudo systemctl restart tor
 ## Disclaimer
 
 > This script does not guarantee 100% anonymity or that no leaks exist. It is designed to configure Tor in a more private way and assist in basic network leak checks. Always perform comprehensive manual testing for full operational security.
+> This script is aimed at SOCKS proxy usage of Tor, not browser usage.
 
 ## License
 
