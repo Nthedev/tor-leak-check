@@ -1,5 +1,4 @@
 ![License](https://img.shields.io/github/license/Nthedev/tor-leak-check)
-![Shell](https://img.shields.io/badge/language-Shell-green)
 
 # Overview
 
