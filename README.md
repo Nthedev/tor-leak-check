@@ -82,6 +82,3 @@ This project is licensed under the **GPL-3.0 License**. See the [LICENSE](LICENS
 ## Contributing
 
 Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/Nthedev/tor-leak-check/issues).
-
----
-*Created by [Nthedev](https://github.com/Nthedev)*
