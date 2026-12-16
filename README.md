@@ -84,15 +84,15 @@ sudo sed -i '\|%include /etc/tor/torrc.d/no-leaks.conf|d' /etc/tor/torrc
 sudo systemctl restart tor
 ```
 
-## ⚠️ Disclaimer
+## Disclaimer
 
-> This script does not guarantee 100% anonymity or that no leaks exist. It is designed to configure Tor in a more private way and assist in basic network leak checks. Always perform comprehensive manual testing for full operational security (OPSEC).
+> This script does not guarantee 100% anonymity or that no leaks exist. It is designed to configure Tor in a more private way and assist in basic network leak checks. Always perform comprehensive manual testing for full operational security.
 
-## 📄 License
+## License
 
 This project is licensed under the **GPL-3.0 License**. See the [LICENSE](LICENSE) file for details.
 
-## 🤝 Contributing
+## Contributing
 
 Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/Nthedev/tor-leak-check/issues).
 
