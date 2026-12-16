@@ -18,17 +18,16 @@ This script is intended for **Linux** systems and requires the following package
 - `curl` (For fetching IP data from APIs)
 - `torsocks` / `torify` (To route terminal traffic through Tor)
 - `systemd` (For managing the Tor service)
-- `xdg-utils` (For `xdg-open` to launch the default web browser)
 
 ### Debian / Ubuntu
 ```bash
 sudo apt update
-sudo apt install tor torsocks curl xdg-utils
+sudo apt install tor torsocks curl
 ```
 
 ### Arch Linux
 ```bash
-sudo pacman -S tor torsocks curl xdg-utils
+sudo pacman -S tor torsocks curl
 ```
 
 ## Installation
