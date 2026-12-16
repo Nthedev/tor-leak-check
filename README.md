@@ -16,7 +16,7 @@ This script is intended for **Linux** systems and requires the following package
 
 - `tor` (The Tor daemon)
 - `curl` (For fetching IP data from APIs)
-- `torsocks` / `torify` (To route terminal traffic through Tor)
+- `torsocks` (To proxy traffic through Tor)
 - `systemd` (For managing the Tor service)
 
 ### Debian / Ubuntu
