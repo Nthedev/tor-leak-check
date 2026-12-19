@@ -1,3 +1,5 @@
+> **Deprecated:** This Bash version is frozen at v1.0.0 and kept for reference. The maintained version is the Python rewrite on `main`.
+
 ![License](https://img.shields.io/github/license/Nthedev/tor-leak-check)
 
 # Overview
